@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Gadget &amp; Fun Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ฟังก์ชันที่ 1: Modal รับชื่อ ===== -->
+  <div id="welcomeModal" class="modal">
+    <div class="modal-box">
+      <h2>ยินดีต้อนรับสู่ IT Gadget &amp; Fun Hub</h2>
+      <label for="userName">กรุณากรอกชื่อของคุณ</label>
+      <input type="text" id="userName" maxlength="30" placeholder="เช่น สมชาย" autocomplete="off">
+      <p id="nameError" class="error"></p>
+      <button id="loginBtn" class="btn">เข้าสู่ระบบ</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="top">
+      <strong class="logo">IT Gadget &amp; Fun Hub</strong>
+      <!-- ฟังก์ชันที่ 5: นาฬิกาดิจิทัล -->
+      <span id="clock" class="clock">00:00:00</span>
+      <button id="themeBtn" class="btn ghost">โหมดมืด</button>
+    </div>
+    <p id="welcomeText">ระบบเว็บท่าอัจฉริยะ</p>
+    <nav id="menu">
+      <button data-page="shop" class="active">ร้านค้า</button>
+      <button data-page="game">เกม Plinko</button>
+      <button data-page="survey">แบบสอบถาม</button>
+      <button data-page="dashboard">แดชบอร์ด</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== ฟังก์ชันที่ 2: ร้านค้าและตะกร้า ===== -->
+    <section id="shop" class="page">
+      <div class="shop-layout">
+        <div>
+          <div class="filters">
+            <input type="search" id="search" placeholder="ค้นหาสินค้า">
+            <select id="category" aria-label="หมวดหมู่"></select>
+          </div>
+          <div id="productList" class="products"></div>
+        </div>
+        <aside class="card">
+          <h2>ตะกร้าสินค้า (<span id="cartCount">0</span>)</h2>
+          <ul id="cart"></ul>
+          <p id="cartEmpty" class="muted">ยังไม่มีสินค้าในตะกร้า</p>
+          <div class="coupon">
+            <input type="text" id="coupon" placeholder="โค้ดส่วนลด เช่น IT10">
+            <button id="couponBtn" class="btn ghost">ใช้โค้ด</button>
+          </div>
+          <p id="couponMsg" class="muted"></p>
+          <p class="total">ราคารวมสุทธิ: <span id="totalPrice">฿0</span></p>
+          <button id="clearCart" class="btn ghost wide">ล้างตะกร้า</button>
+          <button id="checkout" class="btn wide">สั่งซื้อ</button>
+          <p id="orderMsg" class="success"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== ฟังก์ชันที่ 3: เกม Plinko ===== -->
+    <section id="game" class="page" hidden>
+      <div class="game-layout">
+        <div class="card controls">
+          <h2>Plinko</h2>
+          <p class="muted">เกมคะแนนจำลอง ไม่ใช้เงินจริง</p>
+          <div class="score">แต้มของคุณ <b id="points">1000</b></div>
+          <label>แต้มต่อลูก
+            <select id="bet"><option>10</option><option>50</option><option>100</option></select>
+          </label>
+          <label>ระดับความเสี่ยง
+            <select id="risk"><option value="low">ต่ำ</option><option value="mid" selected>กลาง</option><option value="high">สูง</option></select>
+          </label>
+          <label>จำนวนแถวหมุด
+            <select id="rows"><option value="8">8 แถว</option><option value="12">12 แถว</option></select>
+          </label>
+          <button id="dropBtn" class="btn wide">ปล่อยลูกบอล</button>
+          <button id="autoBtn" class="btn ghost wide">ปล่อยอัตโนมัติ 10 ลูก</button>
+          <button id="challengeBtn" class="btn alt wide">ท้าเวลา 10 วินาที</button>
+          <button id="refillBtn" class="btn ghost wide" hidden>รับแต้มฟรี 500</button>
+        </div>
+        <div>
+          <div class="challenge-bar">
+            <span>เวลา: <b id="timer">-</b></span>
+            <span>คะแนนท้าเวลา: <b id="challengeScore">0</b></span>
+            <span>สถิติสูงสุด: <b id="best">0</b></span>
+          </div>
+          <div id="board" class="board"></div>
+          <p id="gameMsg" class="game-msg" role="status">กดปุ่มเพื่อปล่อยลูกบอล ลูกสีทองได้แต้ม ×3</p>
+          <div id="history" class="history"></div>
+        </div>
+        <div class="card">
+          <h2>ภารกิจ</h2>
+          <ul id="badges" class="badges"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ฟังก์ชันที่ 4: แบบสอบถาม ===== -->
+    <section id="survey" class="page" hidden>
+      <div class="card narrow">
+        <h2>แบบสอบถามความพึงพอใจ</h2>
+        <form id="surveyForm" novalidate>
+          <label for="fullName">ชื่อ-นามสกุล</label>
+          <input type="text" id="fullName">
+          <label for="email">อีเมล</label>
+          <input type="email" id="email" placeholder="name@example.com">
+          <fieldset id="ratingBox">
+            <legend>ระดับความพึงพอใจ</legend>
+            <label><input type="radio" name="rating" value="ดีมาก"> ดีมาก</label>
+            <label><input type="radio" name="rating" value="ปานกลาง"> ปานกลาง</label>
+            <label><input type="radio" name="rating" value="ควรปรับปรุง"> ควรปรับปรุง</label>
+          </fieldset>
+          <label for="comment">ข้อเสนอแนะ</label>
+          <textarea id="comment" rows="4"></textarea>
+          <p id="formError" class="error" role="alert"></p>
+          <button type="submit" class="btn wide">ส่งแบบสอบถาม</button>
+        </form>
+        <div id="thankYou" hidden>
+          <h3 class="success">ขอบคุณสำหรับความคิดเห็น</h3>
+          <dl id="summary"></dl>
+          <button id="againBtn" class="btn">ตอบอีกครั้ง</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ฟังก์ชันที่ 5: แดชบอร์ดและสมุดบันทึก ===== -->
+    <section id="dashboard" class="page" hidden>
+      <div class="stats">
+        <div class="card"><span class="muted">สินค้าในตะกร้า</span><b id="dCart">0 ชิ้น</b></div>
+        <div class="card"><span class="muted">ยอดในตะกร้า</span><b id="dTotal">฿0</b></div>
+        <div class="card"><span class="muted">ยอดสั่งซื้อสะสม</span><b id="dSales">฿0</b></div>
+        <div class="card"><span class="muted">ปล่อยลูกบอลแล้ว</span><b id="dBalls">0 ลูก</b></div>
+        <div class="card"><span class="muted">ตัวคูณสูงสุด</span><b id="dMax">×0</b></div>
+        <div class="card"><span class="muted">แบบสอบถามที่ส่ง</span><b id="dSurvey">0 ครั้ง</b></div>
+      </div>
+      <div class="card narrow">
+        <h2>สมุดบันทึกสด</h2>
+        <textarea id="liveNote" rows="5" placeholder="จดโน้ตสั้นๆ ที่นี่"></textarea>
+        <p id="charCount">พิมพ์ไปแล้ว: 0 / 200 ตัวอักษร</p>
+        <button id="saveNote" class="btn">บันทึกโน้ต</button>
+        <ul id="noteList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
